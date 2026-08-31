@@ -10,7 +10,13 @@ services:
     restart: unless-stopped
     ports:
       - "3000:80"
-    # Se precisar passar variáveis de ambiente no Coolify, descomente abaixo
-    # environment:
-    #   - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
-    #   - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+        - VITE_SUPABASE_PUBLISHABLE_KEY=${VITE_SUPABASE_PUBLISHABLE_KEY}
+    # Se precisar passar variáveis de ambiente no Coolify em tempo de execução
+    environment:
+      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+      - VITE_SUPABASE_PUBLISHABLE_KEY=${VITE_SUPABASE_PUBLISHABLE_KEY}
