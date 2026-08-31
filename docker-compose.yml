@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  pizza-fraterna-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pizza-fraterna-web
+    container_name: pizza-fraterna-web
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    # Se precisar passar variáveis de ambiente no Coolify, descomente abaixo
+    # environment:
+    #   - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+    #   - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
